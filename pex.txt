@@ -1,0 +1,3 @@
+Name=PEXAddonManager
+Version=0.0.1
+Description=MinecraftBedrockのアドオンを管理できます。

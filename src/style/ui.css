@@ -1,0 +1,125 @@
+/* UI selection control
+ * - In packs grid: only .pack-title and .pack-description are selectable
+ * - In .pack-detail.mb-6: only .pack-detail-title and .detail-section (and their contents) are selectable
+ * - In modals: default to non-selectable, but allow pack-detail-title, pack-description and detail-section
+ *
+ * Use vendor prefixes for broader support.
+ */
+
+/* Packs grid: make cards non-selectable except title & description */
+.packs-grid .pack-card,
+.packs-grid .pack-card * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.packs-grid .pack-card .pack-title,
+.packs-grid .pack-card .pack-description {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Pack detail panel (desktop view) */
+.pack-detail.mb-6,
+.pack-detail.mb-6 * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.pack-detail.mb-6 .pack-detail-title,
+.pack-detail.mb-6 .detail-section,
+.pack-detail.mb-6 .detail-section * {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Modals: default to non-selectable, allow important detail parts */
+.modal,
+.modal * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.modal .pack-detail-title,
+.modal .pack-description,
+.modal .detail-section,
+.modal .detail-section * {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Keep interactive controls selectable/clickable visually but not text-selectable
+   (buttons/inputs remain functional). */
+button, input, select, textarea {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Exception: allow selecting values inside inputs when focused */
+input:focus, textarea:focus {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Force no selection inside explicit no-select modals (higher specificity) */
+.no-select-modal,
+.no-select-modal * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Make header and all its contents non-selectable (but allow inputs when focused) */
+.app-header,
+.app-header * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+.app-header input:focus,
+.app-header textarea:focus {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Sidebar: when open, prevent text selection inside it (but allow inputs when focused) */
+.app-sidebar.open,
+.app-sidebar.open * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+.app-sidebar.open input:focus,
+.app-sidebar.open textarea:focus {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Make world selector container non-selectable */
+.world-selector-container,
+.world-selector-container * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}

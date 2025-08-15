@@ -1,0 +1,824 @@
+/* パック管理UI固有のスタイル */
+
+/* Responsive typography: base font scales with viewport while clamping to usable range */
+:root {
+  --font-base: clamp(13px, 1.2vw + 12px, 18px); /* body text */
+  --font-small: clamp(11px, 0.9vw + 10px, 14px);
+  --font-large: clamp(18px, 2.2vw + 12px, 28px);
+  --font-xlarge: clamp(22px, 3.0vw + 14px, 36px);
+}
+
+html, body, #app {
+  font-size: var(--font-base);
+}
+
+/* Tweak key elements to use the responsive variables */
+.world-selector h1 { font-size: var(--font-xlarge); }
+.world-selector p { font-size: calc(var(--font-base) * 1.05); }
+.nav-item-text { font-size: var(--font-base); }
+.nav-item-badge { font-size: var(--font-small); }
+.pack-title { font-size: clamp(15px, 1.4vw + 12px, 20px); }
+.pack-version { font-size: var(--font-small); }
+.pack-description { font-size: var(--font-base); }
+.pack-detail-title { font-size: var(--font-large); }
+.pack-detail-subtitle { font-size: var(--font-base); }
+.modal-header h3 { font-size: clamp(16px, 1.6vw + 12px, 22px); }
+.detail-deps li { font-size: var(--font-base); }
+.dep-version { font-size: var(--font-small); padding: 0.2rem 0.5rem; }
+
+/* ensure small screens keep readable spacing */
+@media (max-width: 420px) {
+  :root { --font-base: 13px; --font-small: 11px; --font-large: 18px; }
+  .pack-thumbnail { height: 120px; }
+}
+
+/* パック選択UI */
+.world-selector-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 80px);
+  padding: 2rem;
+}
+
+.world-selector {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: white;
+  padding: clamp(1.25rem, 2.5vw, 3rem);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: min(760px, 100%);
+}
+
+.world-selector h1 {
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.world-selector p {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  opacity: 0.95;
+  margin-bottom: 1.25rem;
+}
+
+.world-selector .btn {
+  margin-top: 0.5rem;
+}
+
+/* サイドバーナビゲーション */
+.sidebar-nav {
+  padding: 1.5rem 0;
+}
+
+.nav-section {
+  margin-bottom: 2rem;
+}
+
+.nav-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  padding: 0 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-left-color: var(--primary);
+}
+
+.nav-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-left-color: var(--primary);
+  font-weight: 500;
+}
+
+.nav-item-icon {
+  font-size: 1.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item-text {
+  flex: 1;
+}
+
+.nav-item-badge {
+  font-size: 0.75rem;
+  background: var(--bg-quaternary);
+  color: var(--text-secondary);
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.nav-item.active .nav-item-badge {
+  background: var(--primary);
+  color: white;
+}
+
+/* World info (header) styling */
+.world-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+}
+
+.world-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.world-icon-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* Image variant: use when an actual image file is shown for the world icon.
+   Match the small icon slot size and crop the image to fit cleanly. */
+.world-icon-small-img {
+  width: 28px;
+  height: 28px;
+  display: inline-block;
+  object-fit: cover; /* crop to fill while preserving aspect */
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .world-name { max-width: 160px; font-size: var(--font-small); }
+  .world-icon-small { width: 24px; height: 24px; font-size: 1rem; }
+  .world-icon-small-img { width: 24px; height: 24px; }
+}
+
+/* パックグリッド */
+.packs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* パックカード */
+.pack-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition-slow);
+  position: relative;
+}
+
+.pack-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.pack-card.enabled {
+  border-color: var(--success);
+  box-shadow: 0 0 0 1px var(--success-light);
+}
+
+.pack-card.disabled {
+  /* avoid reducing overall opacity which also dims text; use grayscale + subtle dimming
+     so the card looks disabled but text remains readable */
+  opacity: 1; /* keep full opacity for text readability */
+  filter: grayscale(0.6) brightness(0.96);
+}
+
+.pack-thumbnail {
+  width: 100%;
+  height: 160px;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ensure any img or svg inside the thumbnail fits the box */
+.pack-thumbnail img,
+.pack-thumbnail picture,
+.pack-thumbnail svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover; /* fills while preserving aspect, no overflow */
+}
+
+.pack-thumbnail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* make shimmer subtle so it doesn't add a heavy '膜' feel; disabled cards get even subtler overlay */
+  background: linear-gradient(45deg, 
+    rgba(59, 130, 246, 0.06) 0%, 
+    transparent 50%, 
+    rgba(59, 130, 246, 0.06) 100%);
+}
+
+/* reduce the thumbnail overlay on disabled cards further */
+.pack-card.disabled .pack-thumbnail::before {
+  background: linear-gradient(45deg, rgba(59,130,246,0.02) 0%, transparent 50%, rgba(59,130,246,0.02) 100%);
+}
+
+/* keep title and description legible when card is filtered via grayscale */
+.pack-card.disabled .pack-title,
+.pack-card.disabled .pack-version,
+.pack-card.disabled .pack-description,
+.pack-card.disabled .pack-size {
+  color: var(--text-primary);
+  opacity: 0.95;
+}
+
+.pack-info {
+  padding: 1.25rem;
+}
+
+.pack-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.pack-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.pack-version {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  background: var(--bg-tertiary);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.pack-description {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.pack-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.pack-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.pack-size {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.pack-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-primary);
+}
+
+.pack-toggle {
+  flex: 1;
+}
+
+.pack-menu {
+  position: relative;
+}
+
+/* パック詳細パネル */
+.pack-detail {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.pack-detail-header {
+  background: var(--bg-secondary);
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-primary);
+  display: flex;
+  align-items: flex-start; /* align to top so multi-line content stacks nicely */
+  gap: 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap; /* allow items to wrap on small widths */
+}
+
+.pack-detail-icon {
+  font-size: 2.5rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-primary);
+  flex-shrink: 0;
+}
+
+.pack-detail-icon img,
+.pack-detail-icon svg,
+.pack-detail-icon picture {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; 
+  border-radius: inherit; 
+}
+
+.pack-detail-info {
+  flex: 1;
+  min-width: 0; /* allow children to truncate properly when space is constrained */
+}
+
+.pack-detail-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+.pack-detail-subtitle {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pack-detail-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0; /* keep action buttons sized, allow wrapping via parent */
+}
+
+/* Responsive adjustments: stack header elements on narrow screens */
+@media (max-width: 720px) {
+  .pack-detail-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .pack-detail-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.8rem;
+  }
+  .pack-detail-info {
+    order: 2;
+  }
+  .pack-detail-actions {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .pack-detail-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Extra small screens: make actions wrap into multiple lines if needed */
+@media (max-width: 420px) {
+  .pack-detail-actions { flex-wrap: wrap; gap: 0.5rem; }
+  .pack-detail-action .btn { padding: 0.4rem 0.6rem; }
+}
+
+.pack-detail-body {
+  padding: 1.5rem;
+}
+
+.detail-section {
+  margin-bottom: 2rem;
+}
+
+/* simple progress bar used in install modal */
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-tertiary);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+.progress-indicator {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+  width: 0%;
+  transition: width 250ms linear;
+}
+
+.modal-overlay { z-index: 50; position: fixed; top: 2px; left: 0; right: 0; bottom: 0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,0.35); }
+.modal { background: var(--bg-primary); border-radius: 8px; width: min(720px, 92%); max-height: 80vh; overflow:auto; padding: 1rem; box-shadow: var(--shadow-xl); transform: translateY(30px); }
+.modal-body { padding: 0.75rem 0; }
+.modal-footer { display:flex; justify-content:flex-end; gap:0.5rem; padding-top:0.5rem; }
+.modal-target-name { font-weight:600; margin-top:0.5rem; }
+.modal-target-path { font-size: 0.85rem; color: var(--text-tertiary); }
+.error { color: #e04848; }
+
+/* lightweight spinner */
+.install-spinner-area { display:flex; align-items:center; gap:0.75rem; }
+.spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 4px solid rgba(0,0,0,0.08);
+  border-top-color: var(--primary);
+  animation: spin 900ms linear infinite;
+}
+
+/* priority modal list */
+.priority-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.5rem; }
+.priority-item { background: var(--bg-secondary); border-radius:6px; padding:0.5rem; cursor:grab; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; touch-action: manipulation; }
+.priority-item:active { cursor:grabbing; }
+.priority-item-inner { display:flex; align-items:center; gap:0.75rem; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; justify-content: space-between; }
+.priority-icon img { -webkit-user-drag: none;  }
+.priority-item.dragging {
+  border: 2px solid rgba(59,130,246,0.45); /* light blue */
+  box-shadow: 0 6px 18px rgba(59,130,246,0.08);
+  background: linear-gradient(180deg, rgba(59,130,246,0.02), transparent);
+}
+.priority-icon { width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:var(--bg-primary); border-radius:6px; overflow:hidden; }
+.priority-icon img { width:100%; height:100%; object-fit:cover; }
+.priority-name { font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+/* actions on the right side: keep buttons inline and prevent wrapping */
+.priority-actions { display:flex; gap:0.5rem; align-items:center; flex-shrink:0; }
+.priority-actions .btn { padding: 0.25rem 0.5rem; font-size: 0.9rem; }
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.detail-section h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.detail-section p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* dependencies list style */
+.detail-deps {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  padding: 0.75rem;
+  border-radius: var(--radius);
+}
+.detail-deps ul {
+  margin: 0;
+  padding: 0 0 0 1rem;
+}
+.detail-deps li {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+.detail-deps .dep-tag {
+  font-weight: 600;
+  margin-right: 0.5rem;
+  color: var(--primary);
+}
+
+/* enhanced dependency item styling */
+.dep-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dep-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  background: linear-gradient(90deg, rgba(59,130,246,0.08), transparent);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+.dep-version {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: var(--bg-primary);
+  background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(16,24,40,0.06);
+}
+.detail-deps li:hover .dep-name { transform: translateX(4px); transition: transform 0.15s ease; }
+
+@media (max-width: 600px) {
+  .dep-item { flex-direction: column; align-items: flex-start; }
+  .dep-version { margin-top: 0.25rem; }
+}
+
+/* 検索とフィルター */
+.search-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+}
+
+.search-input {
+  padding-left: 2.5rem;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+.filter-dropdown {
+  min-width: 150px;
+}
+
+/* 空の状態 */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-secondary);
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ローディング状態 */
+.loading-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+}
+
+.loading-text {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* エラーメッセージ */
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--error-light);
+  color: var(--error);
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid #fecaca;
+  margin-bottom: 1rem;
+}
+
+.error-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+/* 成功メッセージ */
+.success-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--success-light);
+
+
+.world-selector-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+}
+
+.world-selector { max-width: 500px; }
+
+.filter-info { display: flex; align-items: center; }
+
+.pack-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.pack-icon-img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; display: block; }
+.pack-detail-icon-img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; display: block; }
+
+.modal-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); z-index: 9999; }
+.modal { background: var(--surface, #fff); color: var(--text, #111); width: 90%; max-width: 640px; border-radius: 8px; padding: 1rem; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+.modal-header { display:flex; justify-content:space-between; align-items:center; }
+.modal-body { padding: 0.5rem 0; }
+.modal-footer { display:flex; gap:0.5rem; justify-content:flex-end; padding-top:0.5rem; }
+.modal-icon { margin-bottom: 0.5rem; }
+.modal-emoji { font-size: 48px; }
+
+/* Ensure images fit their containers reliably */
+.pack-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill the thumbnail area while preserving aspect */
+  display: block;
+}
+
+.pack-icon-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.pack-detail-icon-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Modal icon sizing */
+.modal .modal-icon img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+  color: var(--success);
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid #a7f3d0;
+  margin-bottom: 1rem;
+}
+
+/* レスポンシブ調整 */
+@media (max-width: 768px) {
+  .packs-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .search-filters {
+    flex-direction: column;
+  }
+  
+  .search-box {
+    min-width: auto;
+  }
+  
+  .pack-detail-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .pack-detail-actions {
+    justify-content: center;
+  }
+}
+
+/* Modal: keep icon centered and make modal content scrollable while disabling page scrollbar */
+html, body, #app {
+  /* remove native page scrollbar as requested */
+  overflow: hidden;
+  height: 100%;
+}
+
+.modal {
+  /* limit modal to viewport and use column layout so header/body/footer can size correctly */
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* body will scroll */
+}
+
+.modal-body {
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto; /* allow body to take remaining height */
+}
+
+.modal .modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  /* responsive square container: scales with viewport but clamped to usable sizes */
+  width: clamp(64px, 18vw, 160px);
+  height: clamp(64px, 18vw, 160px);
+  border-radius: 12px;
+  overflow: hidden; /* ensure child image/emoji stays inside rounded box */
+  background: var(--bg-secondary);
+}
+
+.modal .modal-icon img,
+.modal .modal-emoji {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* image fills the box while preserving aspect */
+  line-height: 1;
+  text-align: center;
+  font-size: clamp(40px, 6vw, 96px); /* emoji will scale nicely */
+}
+
+/* ensure modal fits on very small screens */
+@media (max-width: 480px) {
+  .modal { width: 96%; max-width: 96%; max-height: 96vh; }
+}

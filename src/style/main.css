@@ -1,0 +1,25 @@
+/* メインCSSファイル - すべてのスタイルを統合 */
+
+/* 基本スタイル */
+@import './base.css';
+
+/* レイアウト */
+@import './layout.css';
+
+/* コンポーネント */
+@import './components.css';
+
+/* アイコン */
+@import './icons.css';
+
+/* パック管理UI */
+@import './pack-manager.css';
+
+/* ユーティリティ */
+@import './utilities.css';
+
+/* UI selection behaviors (controls which text is selectable) */
+@import './ui.css';
+
+/* app-vue.css: App.vue専用のスタイル（モーダル、詳細セクション、サブパックセレクターなど）を定義 */
+@import "./app-vue.css"

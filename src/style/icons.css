@@ -1,0 +1,228 @@
+/* アイコンと絵文字スタイル */
+
+/* 基本アイコンスタイル */
+.icon {
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+  transition: var(--transition);
+}
+
+/* 絵文字アイコン共通スタイル */
+.emoji-icon {
+  display: inline-block;
+  font-style: normal;
+  filter: grayscale(1);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.emoji-icon:hover {
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+/* 特定の絵文字アイコンスタイル */
+.icon-world {
+  font-size: 1.2rem;
+  filter: grayscale(0.8);
+}
+
+.icon-world:hover {
+  filter: grayscale(0);
+  transform: rotate(10deg) scale(1.1);
+}
+
+.icon-folder {
+  font-size: 1rem;
+  filter: grayscale(1) sepia(1) hue-rotate(40deg) saturate(0.5);
+}
+
+.icon-folder:hover {
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+.icon-warning {
+  font-size: 1.25rem;
+  filter: sepia(1) hue-rotate(320deg) saturate(3);
+  animation: pulse 2s infinite;
+}
+
+.icon-search {
+  font-size: 0.875rem;
+  filter: grayscale(1);
+}
+
+.icon-search:hover {
+  filter: grayscale(0);
+}
+
+.icon-settings {
+  font-size: 1rem;
+  filter: grayscale(1);
+}
+
+.icon-settings:hover {
+  filter: grayscale(0);
+  animation: rotate 0.5s ease;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(180deg); }
+}
+
+.icon-trash {
+  font-size: 1rem;
+  filter: grayscale(1) sepia(1) hue-rotate(320deg) saturate(2);
+}
+
+.icon-trash:hover {
+  filter: grayscale(0) sepia(1) hue-rotate(320deg) saturate(3);
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.icon-download {
+  font-size: 1rem;
+  filter: grayscale(1) sepia(1) hue-rotate(120deg) saturate(2);
+}
+
+.icon-download:hover {
+  filter: grayscale(0);
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.icon-upload {
+  font-size: 1rem;
+  filter: grayscale(1) sepia(1) hue-rotate(200deg) saturate(2);
+}
+
+.icon-upload:hover {
+  filter: grayscale(0);
+  animation: float 0.6s ease;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.icon-menu {
+  font-size: 1.25rem;
+  filter: grayscale(1);
+}
+
+.icon-menu:hover {
+  filter: grayscale(0);
+}
+
+.icon-close {
+  font-size: 1.25rem;
+  filter: grayscale(1) sepia(1) hue-rotate(320deg) saturate(2);
+}
+
+.icon-close:hover {
+  filter: grayscale(0);
+  transform: rotate(90deg);
+}
+
+.loading-spinner {
+  font-size: 1rem;
+  filter: grayscale(1);
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.toggle-icon {
+  font-size: 1rem;
+  transition: var(--transition);
+  /* don't apply color-altering filters to emoji glyphs */
+  filter: none;
+  color: inherit; /* fallback for icon fonts/SVG */
+}
+
+.toggle-icon.enabled {
+  /* prefer explicit color for non-emoji icons; emoji glyphs are already colored */
+  filter: none;
+  color: #16a34a; /* green */
+}
+
+.toggle-icon.disabled {
+  filter: none;
+  color: #ef4444; /* red */
+}
+
+/* アニメーション */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* サイズバリエーション */
+.icon-xs { font-size: 0.75rem; }
+.icon-sm { font-size: 0.875rem; }
+.icon-md { font-size: 1rem; }
+.icon-lg { font-size: 1.25rem; }
+.icon-xl { font-size: 1.5rem; }
+.icon-2xl { font-size: 2rem; }
+
+/* 状態スタイル */
+.icon-active {
+  filter: grayscale(0) !important;
+  transform: scale(1.1);
+}
+
+.icon-disabled {
+  filter: grayscale(1) opacity(0.5) !important;
+  cursor: not-allowed;
+}
+
+/* 特殊効果 */
+.icon-glow {
+  text-shadow: 0 0 10px currentColor;
+}
+
+.icon-shadow {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* ホバーエフェクト */
+.icon-hover-grow:hover {
+  transform: scale(1.2);
+}
+
+.icon-hover-spin:hover {
+  animation: spin 1s linear infinite;
+}
+
+.icon-hover-bounce:hover {
+  animation: bounce 0.6s ease infinite;
+}
+
+/* テーマ対応 */
+@media (prefers-color-scheme: dark) {
+  .emoji-icon {
+    filter: grayscale(1) brightness(0.9);
+  }
+  
+  .emoji-icon:hover {
+    filter: grayscale(0) brightness(1.1);
+  }
+}

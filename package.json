@@ -1,0 +1,30 @@
+{
+  "name": "addonmanager",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:frontend": "vue-tsc --noEmit && vite build",
+    "build:tauri": "npm run build:frontend && tauri build",
+    "build:release": "npm run build:tauri",
+    "preview": "vite preview",
+    "dev-tauri": "tauri dev",
+    "package": "npm run build:release"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "prismarine-nbt": "^2.7.0",
+    "vue": "^3.5.18"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.3",
+    "vue-tsc": "^2.1.10"
+  }
+}

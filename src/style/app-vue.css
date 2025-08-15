@@ -1,0 +1,189 @@
+/* Styles extracted from src/App.vue */
+
+.priority-modal .modal-body {
+  max-height: 60vh; /* limit height relative to viewport */
+  overflow: auto;   /* enable scrolling */
+  padding-right: 8px; /* avoid content hiding behind scrollbar */
+}
+
+.priority-modal .priority-list {
+  max-height: 48vh; /* keep the list area scrollable inside modal body */
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.priority-modal .priority-item {
+  list-style: none;
+}
+
+/* Ensure icons inside the list do not grow too large */
+.priority-modal .priority-icon img {
+  max-width: 40px;
+  max-height: 40px;
+}
+
+/* Settings modal specific body styling */
+.settings-modal-body {
+  max-height: 60vh;
+  overflow: auto;
+  padding: 16px 20px;
+}
+
+/* Make detail sections inside settings and pack details clearer */
+.detail-section {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.detail-section h4 { margin: 0 0 8px 0; }
+.detail-section p { margin: 0; }
+
+
+/* Pack detail enhancements: make detail sections look like cards and style dependency list items */
+.pack-detail-body .detail-section {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid rgba(2,6,23,0.06);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+.pack-detail-body .detail-section:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.09);
+}
+
+.pack-detail-body .detail-section h4 {
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.pack-detail-body .detail-deps {
+  margin-top: 8px;
+}
+.pack-detail-body .detail-deps ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pack-detail-body .detail-deps li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(2,6,23,0.02), rgba(255,255,255,0));
+  transition: background 140ms ease, transform 140ms ease;
+}
+.pack-detail-body .detail-deps li:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, rgba(99,102,241,0.06), rgba(99,102,241,0.02));
+}
+.pack-detail-body .detail-deps li::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #60a5fa;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+/* Subpack selector improvements: make the select look consistent with other controls */
+.subpack-selector {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.subpack-selector .select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+.subpack-selector select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 8px 36px 8px 10px; /* room for custom arrow */
+  border-radius: 8px;
+  border: 1px solid rgba(2,6,23,0.08);
+  background: #ffffff;
+  min-width: 200px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: box-shadow 120ms ease, border-color 120ms ease;
+}
+.subpack-selector select:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(99,102,241,0.12);
+  border-color: rgba(99,102,241,0.5);
+}
+.subpack-selector select option {
+  padding: 6px 8px;
+}
+.subpack-selector .select-wrapper::after {
+  content: '▾';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(2,6,23,0.5);
+  font-size: 12px;
+}
+.subpack-selector .btn {
+  padding: 8px 12px;
+}
+
+/* Responsive tweak for small screens */
+@media (max-width: 520px) {
+  .subpack-selector {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .subpack-selector select {
+    width: 100%;
+    min-width: 0;
+  }
+  .subpack-selector .btn {
+    width: 100%;
+  }
+}
+
+
+.global-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 30px;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  z-index: 3000;
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.45);
+  z-index: 2000;
+}
+.modal { background: white; padding: 18px; border-radius: 8px; width: 90%; max-width: 720px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.modal-header h3 { margin: 0 0 8px 0; }
+.modal-body { margin-bottom: 12px; }
+.modal-footer { display:flex; gap:8px; justify-content:flex-end; }
+.btn { padding:6px 10px; border-radius:6px; cursor:pointer; }
+
+/* transitions */
+.toast-enter-active, .toast-leave-active { transition: opacity .2s ease, transform .2s ease; }
+.toast-enter-from, .toast-leave-to { opacity: 0; transform: translateY(8px); }
+.modal-enter-active, .modal-leave-active { transition: opacity .15s ease; }
+.modal-enter-from, .modal-leave-to { opacity: 0; }
